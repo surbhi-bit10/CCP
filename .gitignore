@@ -1,0 +1,28 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments & secrets
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+env/
+
+# Runtime / user-generated model artifacts & uploads
+models/*.joblib
+models/*.pkl
+uploads/
+tmp/
+*.tmp
+*.log
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
