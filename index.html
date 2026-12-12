@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insight360 – Universal Customer Analytics &amp; Retention Intelligence</title>
+  <meta name="description" content="Universal customer analytics, automated EDA, ML churn prediction, and retention intelligence running 100% privately in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./web/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="mobile-topbar">
+    <span style="font-weight:700;font-size:1.05rem;">📊 Insight360</span>
+    <button class="hamburger-btn" id="mobileMenuBtn" type="button">☰ Menu &amp; Filters</button>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <h2 class="brand-title">📊 Insight360</h2>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" type="button" aria-label="Close menu">&times;</button>
+      </div>
+      <p class="brand-sub">Universal Analytics &amp; Retention Intelligence</p>
+      <hr class="sidebar-divider" />
+
+      <div class="sidebar-heading">Navigation</div>
+      <nav class="nav-list" id="navList"></nav>
+
+      <hr class="sidebar-divider" />
+      <div class="sidebar-heading">Data Source</div>
+      <div class="dropzone" id="uploadDropzone">
+        <b>Drop CSV / XLS / XLSX here</b><br />
+        <span style="font-size:0.74rem;color:#93C5FD;">or click to browse (max 50 MB)</span>
+      </div>
+      <input type="file" id="fileInput" accept=".csv,.xls,.xlsx" style="display:none;" />
+
+      <div id="excelSheetWrap" style="display:none;">
+        <label for="excelSheetSelect">Excel Sheet</label>
+        <select id="excelSheetSelect"></select>
+      </div>
+
+      <label for="sidebarSampleSelect">Explore Sample Dataset</label>
+      <select id="sidebarSampleSelect"></select>
+      <button class="btn btn-primary btn-full" id="loadSampleBtn" type="button" style="margin-top:0.5rem;">Load Sample Dataset</button>
+
+      <hr class="sidebar-divider" />
+      <div class="sidebar-heading">Global Filters</div>
+      <div id="globalFiltersWrap"></div>
+
+      <hr class="sidebar-divider" />
+      <div class="sidebar-privacy">
+        🔒 <b>Privacy:</b> 100% client-side processing in your browser. Zero data uploaded to external servers.
+      </div>
+    </aside>
+
+    <main class="main-wrap">
+      <div id="globalAlert"></div>
+      <div id="mainContent"></div>
+    </main>
+  </div>
+
+  <script type="module" src="./web/app.js"></script>
+</body>
+</html>
